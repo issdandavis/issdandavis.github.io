@@ -39,6 +39,11 @@
       "purpose": "Benchmarks, verification, and technical justification."
     },
     {
+      "name": "training-monitor",
+      "url": "https://aethermoore.com/training-monitor.html",
+      "purpose": "Read-only published run telemetry with zoomable scalar curves and optional byte and bit-confidence snapshots."
+    },
+    {
       "name": "evidence-ledger",
       "url": "https://aethermoore.com/research/evidence-ledger.html",
       "purpose": "Scoped test-campaign ledger that separates measured behavior, limitations, underpowered results, and refuted claims."
@@ -174,6 +179,11 @@
       "intent": "verify_claims",
       "keywords": ["research", "proof", "benchmark", "math", "verification", "architecture"],
       "target": "https://aethermoore.com/research/index.html"
+    },
+    {
+      "intent": "inspect_training_telemetry",
+      "keywords": ["training loss", "loss curve", "live training", "run metrics", "gradient norm", "learning rate", "byte logits", "bit confidence", "training monitor"],
+      "target": "https://aethermoore.com/training-monitor.html"
     },
     {
       "intent": "understand_story",

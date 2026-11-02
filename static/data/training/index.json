@@ -1,0 +1,96 @@
+{
+  "generated_at": "2026-11-02T13:42:18.889057Z",
+  "publication_boundary": "Read-only, sanitized snapshots. This feed exposes no local paths, credentials, checkpoint bytes, source documents, or execution controls.",
+  "refresh_seconds": 30,
+  "runs": [
+    {
+      "available_metrics": [
+        "gradient_norm",
+        "learning_rate",
+        "loss"
+      ],
+      "claim_boundary": "Historical training diagnostics at the trainer's recorded five-step cadence. This feed does not supply a held-out capability result for the run.",
+      "data_url": "/static/data/training/runs/scbe-v1.json",
+      "detail_steps": [],
+      "experiment": "SCBE code adapter fine-tune",
+      "id": "scbe-v1",
+      "label": "adapter-code",
+      "model": "Qwen2.5-Coder-0.5B",
+      "series_points": 90,
+      "source_kind": "historical-local-series",
+      "status": "COMPLETED",
+      "updated_at": "2026-07-03 18:41:45"
+    },
+    {
+      "available_metrics": [
+        "gradient_norm",
+        "learning_rate",
+        "loss"
+      ],
+      "claim_boundary": "Historical training diagnostics at the trainer's recorded five-step cadence. This feed does not supply a held-out capability result for the run.",
+      "data_url": "/static/data/training/runs/scbe-v2.json",
+      "detail_steps": [],
+      "experiment": "SCBE code adapter fine-tune",
+      "id": "scbe-v2",
+      "label": "adapter-code-v2",
+      "model": "Qwen2.5-Coder-0.5B",
+      "series_points": 90,
+      "source_kind": "historical-local-series",
+      "status": "COMPLETED",
+      "updated_at": "2026-07-03 18:41:45"
+    },
+    {
+      "available_metrics": [
+        "active_bytes",
+        "development_byte-accuracy",
+        "development_lane-cycle-byte-accuracy",
+        "development_lane-cycle-loss",
+        "development_lane-cycle-mass",
+        "development_loss",
+        "development_perplexity",
+        "development_supervised-mass",
+        "development_windows",
+        "gradient_norm",
+        "lane_cycle_weight",
+        "learning_rate",
+        "loss",
+        "tokens",
+        "train_lane_cycle_accuracy",
+        "train_lane_cycle_loss",
+        "train_language_loss",
+        "train_loss"
+      ],
+      "claim_boundary": "Scalar training telemetry from an append-only metrics ledger. Training loss alone does not establish held-out capability or promotion.",
+      "data_url": "/static/data/training/runs/cloud-clay-full-system-best-recovery-20261029-v1.json",
+      "detail_steps": [],
+      "experiment": "clay-full-system-best-recovery-20261029-v1",
+      "id": "cloud-clay-full-system-best-recovery-20261029-v1",
+      "label": "clay full system best recovery",
+      "model": "Clay",
+      "series_points": 13400,
+      "source_kind": "append-only-metrics-jsonl",
+      "status": "SEGMENT_COMPLETE",
+      "updated_at": "2026-10-30T07:44:12Z"
+    },
+    {
+      "available_metrics": [
+        "probe_byte_accuracy",
+        "probe_cross_entropy"
+      ],
+      "claim_boundary": "Paired bounded-disruption recovery only; no language checkpoint promotion, memory, reasoning, clean-stream capability, address recovery, or phi-specific claim.",
+      "data_url": "/static/data/training/runs/e71b-paired-root-bypass-replication.json",
+      "detail_steps": [
+        13400
+      ],
+      "experiment": "E71b paired shared-root replication",
+      "id": "e71b-paired-root-bypass-replication",
+      "label": "E71b paired root-bypass replication",
+      "model": "Clay full-system byte model",
+      "series_points": 1,
+      "source_kind": "campaign-receipts",
+      "status": "COMPLETE",
+      "updated_at": "2026-11-02T13:17:42.474240Z"
+    }
+  ],
+  "schema": "aethermoore.training-index.v1"
+}

@@ -51,6 +51,15 @@
       "buy_label": "Inspect framework"
     },
     {
+      "id": "training-monitor",
+      "name": "Training Monitor",
+      "type": "public read-only telemetry",
+      "description": "Published run snapshots with zoomable raw scalar curves and optional per-byte loss and eight-lane bit-confidence inspection.",
+      "keywords": ["training loss", "loss curve", "live run", "run telemetry", "training monitor", "gradient norm", "learning rate", "byte logits", "bit confidence"],
+      "manual_url": "https://aethermoore.com/training-monitor.html",
+      "manual_label": "Open monitor"
+    },
+    {
       "id": "aetherbrowser",
       "name": "AetherBrowser",
       "type": "working prototype",

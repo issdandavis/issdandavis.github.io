@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Training Monitor | AetherMoore</title>
+    <meta
+      name="description"
+      content="Explore publication-safe training loss, gradient, learning-rate, byte-loss, and bit-confidence telemetry from AetherMoore model runs."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://aethermoore.com/training-monitor.html" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Training Monitor | AetherMoore" />
+    <meta
+      property="og:description"
+      content="Zoom from run-level loss curves into recorded byte and bit-confidence telemetry."
+    />
+    <meta property="og:url" content="https://aethermoore.com/training-monitor.html" />
+    <meta property="og:image" content="https://aethermoore.com/social-card.png" />
+    <link rel="stylesheet" href="/static/site/aethermore.css" />
+    <link rel="stylesheet" href="/static/site/interior.css" />
+    <link rel="stylesheet" href="/static/site/training-monitor.css" />
+    <script src="/static/site/aethermore.js" defer></script>
+    <script src="/static/site/training-monitor.js" defer></script>
+  </head>
+  <body class="interior-page monitor-page">
+    <a class="skip-link" href="#main-content">Skip to training monitor</a>
+    <header class="site-header">
+      <div class="site-shell header-inner">
+        <a class="brand" href="/" aria-label="AetherMoore home">
+          <img class="brand-mark" src="/favicon.svg" alt="" width="42" height="42" />
+          <span>AetherMoore</span>
+        </a>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-navigation"
+          data-menu-toggle
+        >
+          Menu
+        </button>
+        <nav class="site-nav" id="site-navigation" aria-label="Primary navigation" data-site-nav>
+          <a href="/assistant.html">Ask Polly</a>
+          <a href="/services.html">Shop / Hire me</a>
+          <a href="/training-bus.html">Work</a>
+          <a href="/training-lab.html" aria-current="page">Research</a>
+          <a href="/about.html">About</a>
+          <a class="nav-source" href="https://github.com/issdandavis/SCBE-AETHERMOORE"
+            >GitHub <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main class="interior-main" id="main-content">
+      <section class="interior-hero monitor-hero">
+        <div class="site-shell interior-hero-grid">
+          <div>
+            <span class="page-coordinate">Research / training lab / read-only telemetry</span>
+            <h1 class="page-title page-title-wide">Training, down to the byte.</h1>
+            <p class="page-lead">
+              Compare recorded runs, zoom into exact steps, and inspect how a 256-byte output
+              distribution resolves into eight bit-confidence lanes. Raw measurements remain
+              available beside any browser-only smoothing.
+            </p>
+            <div class="button-row">
+              <a class="button button-primary" href="#monitor">Open the monitor <span aria-hidden="true">↓</span></a>
+              <a class="button button-secondary" href="/training-lab.html"
+                >Read the run protocol <span aria-hidden="true">→</span></a
+              >
+            </div>
+          </div>
+          <aside class="hero-index" aria-label="Training monitor index">
+            <a href="#monitor"><span>01</span><strong>Run curves</strong></a>
+            <a href="#byte-view"><span>02</span><strong>Byte + bit view</strong></a>
+            <a href="#contract"><span>03</span><strong>Telemetry contract</strong></a>
+            <a href="#boundary"><span>04</span><strong>Claim boundary</strong></a>
+          </aside>
+        </div>
+      </section>
+
+      <section class="monitor-section" id="monitor">
+        <div
+          class="site-shell telemetry-app"
+          data-training-monitor
+          data-index-url="/static/data/training/index.json"
+        >
+          <div class="telemetry-statusbar" aria-live="polite">
+            <div>
+              <span class="telemetry-pulse" aria-hidden="true"></span>
+              <strong data-feed-status>Loading published telemetry…</strong>
+            </div>
+            <div class="telemetry-stamp">
+              <span>Snapshot</span>
+              <time data-feed-time>—</time>
+              <button type="button" class="telemetry-link-button" data-refresh>Refresh</button>
+            </div>
+          </div>
+
+          <div class="telemetry-boundary" data-publication-boundary>
+            This is a read-only publication surface. It does not control a trainer.
+          </div>
+
+          <div class="telemetry-toolbar" aria-label="Chart controls">
+            <label>
+              <span>Metric</span>
+              <select data-metric-select aria-label="Chart metric"></select>
+            </label>
+            <label class="smoothing-control">
+              <span>Smoothing <output data-smoothing-value>0%</output></span>
+              <input data-smoothing type="range" min="0" max="95" step="5" value="0" />
+            </label>
+            <button type="button" class="telemetry-control" data-reset-view>Reset zoom</button>
+            <label class="refresh-toggle">
+              <input type="checkbox" data-auto-refresh checked />
+              <span>Auto-refresh</span>
+            </label>
+          </div>
+
+          <div class="telemetry-layout">
+            <section class="chart-card" aria-labelledby="loss-chart-title">
+              <div class="chart-card-head">
+                <div>
+                  <span class="section-coordinate">Scalar ledger</span>
+                  <h2 id="loss-chart-title">Run comparison</h2>
+                </div>
+                <p>Wheel to zoom · drag to pan · click a point to inspect it</p>
+              </div>
+              <div class="chart-stage" data-loss-stage>
+                <canvas
+                  data-loss-canvas
+                  tabindex="0"
+                  role="img"
+                  aria-label="Interactive chart of recorded training metrics by step"
+                ></canvas>
+                <div class="chart-tooltip" data-loss-tooltip hidden></div>
+                <div class="chart-empty" data-chart-empty hidden></div>
+              </div>
+              <div class="chart-readout" data-chart-readout aria-live="polite">
+                Select a recorded point to inspect its exact raw value.
+              </div>
+            </section>
+
+            <aside class="run-panel" aria-labelledby="run-panel-title">
+              <div class="run-panel-head">
+                <span class="section-coordinate">Published runs</span>
+                <h2 id="run-panel-title">Series</h2>
+              </div>
+              <div class="run-list" data-run-list></div>
+            </aside>
+          </div>
+
+          <section class="step-ledger" aria-labelledby="selected-step-title">
+            <div>
+              <span class="section-coordinate">Selected record</span>
+              <h2 id="selected-step-title">Step ledger</h2>
+            </div>
+            <dl data-step-ledger>
+              <div><dt>Run</dt><dd>—</dd></div>
+              <div><dt>Step</dt><dd>—</dd></div>
+              <div><dt>Raw value</dt><dd>—</dd></div>
+              <div><dt>Recorded fields</dt><dd>—</dd></div>
+            </dl>
+          </section>
+
+          <section class="byte-panel" id="byte-view" aria-labelledby="byte-view-title">
+            <div class="byte-panel-head">
+              <div>
+                <span class="section-coordinate">Checkpoint microscope</span>
+                <h2 id="byte-view-title">Byte loss and eight bit-confidence lanes</h2>
+              </div>
+              <div class="byte-actions">
+                <span data-detail-label>No detail snapshot selected</span>
+                <button type="button" class="telemetry-control" data-reset-byte-view>Reset byte zoom</button>
+              </div>
+            </div>
+            <p class="byte-explainer">
+              For bit <em>k</em>, the monitor sums the probabilities of all output bytes whose
+              <em>k</em>th bit is 1. That gives a model-facing confidence without pretending the
+              eight bits were trained as independent targets.
+            </p>
+            <div class="bit-stage" data-bit-stage>
+              <canvas
+                data-bit-canvas
+                tabindex="0"
+                role="img"
+                aria-label="Interactive heatmap of byte loss and bit confidence by sequence position"
+              ></canvas>
+              <div class="chart-tooltip" data-bit-tooltip hidden></div>
+              <div class="chart-empty" data-bit-empty>
+                Choose the Clay E71b checkpoint probe to load recorded byte detail.
+              </div>
+            </div>
+            <div class="byte-inspector" data-byte-inspector>
+              <div class="byte-summary">
+                <span class="section-coordinate">Position</span>
+                <strong>—</strong>
+                <p>Select a column in the bit view.</p>
+              </div>
+              <div class="bit-table-wrap">
+                <table class="bit-table">
+                  <caption>Selected byte bit probabilities</caption>
+                  <thead><tr><th>Lane</th><th>Target</th><th>Predicted</th><th>P(bit = 1)</th><th>Confidence</th></tr></thead>
+                  <tbody data-bit-table></tbody>
+                </table>
+              </div>
+              <div class="top-byte-list">
+                <span class="section-coordinate">Top byte candidates</span>
+                <ol data-top-bytes></ol>
+              </div>
+            </div>
+          </section>
+
+          <noscript>
+            <p class="telemetry-noscript">JavaScript is required for zooming and byte-level inspection.</p>
+          </noscript>
+        </div>
+      </section>
+
+      <section class="field-section" id="contract">
+        <div class="site-shell">
+          <div class="field-heading">
+            <div>
+              <span class="section-coordinate">Monitor 03 / data contract</span>
+              <h2>Small scalars stay live. Heavy evidence stays sealed.</h2>
+            </div>
+            <p>
+              Each trainer may append exact scalar rows at every measured step. Byte distributions
+              are sampled only at declared checkpoints, while weights, optimizer state, private
+              source text, and local paths remain outside the public feed.
+            </p>
+          </div>
+          <div class="field-grid monitor-contract-grid">
+            <article class="field-cell"><span class="cell-index">L0 / status</span><h3>Run identity</h3><p>Lineage, status, step range, source kind, and publication time.</p></article>
+            <article class="field-cell"><span class="cell-index">L1 / scalars</span><h3>Step series</h3><p>Raw loss, gradients, learning rate, gates, and evaluated metrics when recorded.</p></article>
+            <article class="field-cell"><span class="cell-index">L2 / detail</span><h3>Byte snapshots</h3><p>Per-position loss, target and predicted byte, top candidates, and eight derived bit confidences.</p></article>
+            <article class="field-cell"><span class="cell-index">L3 / sealed</span><h3>Private artifacts</h3><p>Checkpoints, optimizer state, data text, credentials, and execution controls never enter this feed.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="field-section" id="boundary">
+        <div class="site-shell source-band">
+          <strong>Claim boundary</strong>
+          <p>
+            A falling training curve shows optimization on the recorded objective. It does not by
+            itself show held-out capability, retention, causal use of a custom feature, or model
+            promotion. Summary-only runs remain summary-only; this interface never invents the
+            missing intermediate steps.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-shell">
+        <a class="brand" href="/" aria-label="AetherMoore home">
+          <img class="brand-mark" src="/favicon.svg" alt="" width="42" height="42" />
+          <span>AetherMoore</span>
+        </a>
+        <nav aria-label="Footer navigation">
+          <a href="/training-lab.html">Training lab</a>
+          <a href="/research/evidence-ledger.html">Evidence</a>
+          <a href="/support.html">Help</a>
+          <a href="mailto:aethermoregames@pm.me">Contact</a>
+        </nav>
+        <p>Independent work by Issac Daniel Davis.</p>
+      </div>
+    </footer>
+    <script src="/static/cookie-consent.js" defer></script>
+  </body>
+</html>

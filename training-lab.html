@@ -65,6 +65,9 @@
               active process or a lower loss for a finished model.
             </p>
             <div class="button-row">
+              <a class="button button-primary" href="/training-monitor.html"
+                >Open the training monitor <span aria-hidden="true">→</span></a
+              >
               <a class="button button-primary" href="/research/evidence-ledger.html"
                 >Read the evidence ledger <span aria-hidden="true">→</span></a
               >
@@ -144,6 +147,11 @@
           </div>
           <div class="split-list">
             <div class="split-row">
+              <h3>Training monitor</h3>
+              <p>Zoomable, publication-safe scalar curves with optional byte and bit-confidence snapshots.</p>
+              <a class="text-link" href="/training-monitor.html">Open monitor</a>
+            </div>
+            <div class="split-row">
               <h3>Evidence ledger</h3>
               <p>Named campaigns, measured outcomes, and explicit limitations.</p>
               <a class="text-link" href="/research/evidence-ledger.html">Open ledger</a>
@@ -219,9 +227,9 @@
         <div class="site-shell source-band">
           <strong>Public boundary</strong>
           <p>
-            The website intentionally does not promise a live backend or expose local health URLs.
-            Current run state belongs in authenticated operator receipts. Public visitors get the
-            stable protocol, released artifacts, and evidence that is safe to publish.
+            The public monitor polls sanitized, publication-safe snapshots; it does not expose a
+            trainer backend, local health URLs, private source text, or execution controls. Current
+            operator state and heavy artifacts remain in authenticated receipts.
           </p>
         </div>
       </section>
