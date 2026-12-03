@@ -28,6 +28,13 @@
       .price { margin: auto 0 14px !important; padding-top: 34px; color: var(--navy) !important; font-size: 2.3rem; font-weight: 850; letter-spacing: -.05em; }
       .catalog-card .button { justify-content: center; }
       .notice { margin-top: 30px; padding: 22px 26px; border-left: 4px solid var(--yellow); background: #fff9df; color: #5b4a00; }
+      .shirt-heading { margin: 42px 0 8px; font-size: 1.7rem; letter-spacing: -.04em; }
+      .shirt-tease { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+      .shirt-tease a { color: inherit; text-decoration: none; }
+      .shirt-tease img { width: 100%; height: auto; display: block; background: #08122a; }
+      .shirt-tease span { display: block; margin-top: 8px; font-weight: 750; }
+      .shirt-note { margin-top: 12px; color: var(--navy-soft); }
+      @media (max-width: 700px) { .shirt-tease { grid-template-columns: 1fr; } }
       body > footer.site-footer { color: var(--navy); border-top: 1px solid var(--rule); }
       body > footer.site-footer a { color: var(--navy); }
       body > footer.site-footer p { color: var(--navy-soft); }
@@ -43,11 +50,11 @@
           <span>AetherMoore</span>
         </a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" data-menu-toggle>Menu</button>
-        <nav class="site-nav" id="site-navigation" aria-label="Primary navigation" data-site-nav><a href="index.html">Home</a><a href="governance-snapshot.html">Governance Snapshot</a><a href="books.html">Books</a><a href="research/">Research</a><a href="about.html">About</a></nav>
+        <nav class="site-nav" id="site-navigation" aria-label="Primary navigation" data-site-nav><a href="index.html">Home</a><a href="governance-snapshot.html">Governance Snapshot</a><a href="shirts.html">Shirts</a><a href="books.html">Books</a><a href="research/">Research</a><a href="about.html">About</a></nav>
       </div>
     </header>
     <main id="main-content">
-      <section class="catalog-hero"><div class="site-shell"><h1>Buy the outcome, inspect the evidence<span>.</span></h1><p>There is one paid service I can describe precisely today. The source stays open, and the books keep their own Amazon checkout.</p></div></section>
+      <section class="catalog-hero"><div class="site-shell"><h1>Buy the outcome, inspect the evidence<span>.</span></h1><p>There is one paid service I can describe precisely today. Shirt drawings are here too, and they stay unpaid until a printer can mail them. The source stays open, and the books keep their own Amazon checkout.</p></div></section>
       <div class="site-shell pricing-rule">
         <strong>Pricing covenant</strong>
         <p>Every page should give you something useful before it asks for money. Payment begins where accountable human time, a bounded deliverable, or physical fulfillment begins. The service price follows the work I can promise—not a percentage of value I cannot honestly measure.</p>
@@ -60,6 +67,18 @@
             <article class="catalog-card"><p class="kicker">Books</p><h2>AetherMoore library</h2><p>Technical ideas explored through fiction and nonfiction. Amazon handles pricing, formats, payment, and fulfillment.</p><p class="price">Amazon</p><a class="button button-secondary" href="books.html">Browse the books <span aria-hidden="true">→</span></a></article>
           </div>
           <p class="notice"><strong>Self-serve download packs are temporarily paused.</strong> Their buyer-only delivery path is being upgraded so a filename or product name cannot unlock a purchase. Existing buyers can email <a href="mailto:aethermoregames@pm.me?subject=Existing%20order%20access">aethermoregames@pm.me</a> with the address used at checkout.</p>
+          <h2 class="shirt-heading">Shirt drawings</h2>
+          <div class="shirt-tease">
+            <a href="shirts.html">
+              <img src="static/shirts/do-math-not-meth.png" width="2400" height="1624" alt="Glassblower forming a laboratory beaker, with the words Do Math Not Meth.">
+              <span>Do Math Not Meth</span>
+            </a>
+            <a href="shirts.html">
+              <img src="static/shirts/eye-fractal.png" width="2400" height="2400" alt="A fractal of nested eyes.">
+              <span>Eye fractal</span>
+            </a>
+          </div>
+          <p class="shirt-note">No card form. <a href="shirts.html">Open the drawings</a> and send a size. The eye picture is ink. It does not reflect the person looking at it.</p>
         </div>
       </section>
     </main>

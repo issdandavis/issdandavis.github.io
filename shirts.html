@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="static/site/aethermore.css" />
+    <title>Shirt drawings | AetherMoore</title>
+    <meta
+      name="description"
+      content="Two AetherMoore shirt drawings. Do Math Not Meth, and an eye fractal. No payment on this page. A printer is not connected yet."
+    />
+    <link rel="canonical" href="https://aethermoore.com/shirts.html" />
+    <script defer src="static/site/aethermore.js"></script>
+    <style>
+      .shirt-hero { padding: 112px 0 36px; }
+      .shirt-hero h1 { max-width: 16ch; margin: 0; font-size: clamp(3rem, 8vw, 6.4rem); line-height: .9; letter-spacing: -.07em; }
+      .shirt-hero p { max-width: 68ch; margin-top: 22px; color: var(--navy-soft); font-size: 1.15rem; }
+      .shirt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; padding: 10px 0 80px; }
+      .shirt-card { display: flex; flex-direction: column; gap: 14px; border: 1px solid var(--rule); background: #fff; padding: 18px; }
+      .shirt-card h2 { margin: 0; font-size: 2rem; letter-spacing: -.04em; }
+      .shirt-card p { margin: 0; color: var(--navy-soft); }
+      .frame { overflow: hidden; background: #08122a; line-height: 0; }
+      .frame img { width: 100%; height: auto; display: block; }
+      .frame.pull img { transform-origin: center 42%; animation: pull 9s ease-in-out infinite alternate; }
+      .price-line { margin-top: auto; font-size: 1.35rem; font-weight: 760; letter-spacing: -.04em; }
+      @keyframes pull { from { transform: scale(1); } to { transform: scale(1.18); } }
+      @media (prefers-reduced-motion: reduce) { .frame.pull img { animation: none; } }
+      @media (max-width: 800px) { .shirt-grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header" data-site-header>
+      <div class="site-shell header-inner">
+        <a class="brand" href="index.html" aria-label="AetherMoore home">
+          <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2.75 42.4 13.4v21.2L24 45.25 5.6 34.6V13.4Z"/><path d="m24 2.75 10.6 18.4L24 45.25 13.4 21.15Zm-18.4 10.65h36.8L24 45.25Z"/></svg>
+          <span>AetherMoore</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" data-menu-toggle>Menu</button>
+        <nav class="site-nav" id="site-navigation" aria-label="Primary navigation" data-site-nav>
+          <a href="index.html">Home</a>
+          <a href="shop.html">Shop</a>
+          <a href="shirts.html" aria-current="page">Shirts</a>
+          <a href="books.html">Books</a>
+          <a href="about.html">About</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main-content">
+      <section class="shirt-hero">
+        <div class="site-shell">
+          <h1>Two drawings. No checkout.</h1>
+          <p>Write one email with the shirt name and your size. That note is the order list. Payment starts when a printer can mail the shirt. This page does not take a card.</p>
+        </div>
+      </section>
+      <div class="site-shell">
+        <div class="shirt-grid">
+          <article class="shirt-card">
+            <div class="frame">
+              <img src="static/shirts/do-math-not-meth.png" width="2400" height="1624" alt="A glassblower forms molten glass into a laboratory beaker. Under the picture the words read DO MATH NOT METH." />
+            </div>
+            <h2>Do Math Not Meth</h2>
+            <p>The picture is a glassblower making a beaker. The words are set in type. Black or navy shirt. Say which, and say the size.</p>
+            <p class="price-line">Not for sale yet</p>
+            <a class="button button-primary" href="mailto:aethermoregames@pm.me?subject=Shirt%20size%20%E2%80%94%20Do%20Math%20Not%20Meth&amp;body=Shirt%3A%20Do%20Math%20Not%20Meth%0ASize%3A%20%0AColor%3A%20black%20or%20navy%0A">Email this size</a>
+          </article>
+          <article class="shirt-card">
+            <div class="frame pull">
+              <img src="static/shirts/eye-fractal.png" width="2400" height="2400" alt="A fractal of nested eyes. Each pupil holds a smaller copy of the same eye." />
+            </div>
+            <h2>Eye fractal</h2>
+            <p>Each pupil holds a smaller eye, and that eye does the same. On a shirt this is ink. Ink does not take the light in the room and return your face. A mirror panel would be a different object, and it would still depend on where you stand.</p>
+            <p class="price-line">Not for sale yet</p>
+            <a class="button button-secondary" href="mailto:aethermoregames@pm.me?subject=Shirt%20size%20%E2%80%94%20Eye%20fractal&amp;body=Shirt%3A%20Eye%20fractal%0ASize%3A%20%0AColor%3A%20black%20or%20navy%0A">Email this size</a>
+          </article>
+        </div>
+      </div>
+    </main>
+    <footer class="site-shell site-footer">
+      <nav aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="books.html">Books</a>
+        <a href="mailto:aethermoregames@pm.me">Contact</a>
+      </nav>
+      <p>© 2026 AetherMoore · Independent research lab</p>
+    </footer>
+  </body>
+</html>

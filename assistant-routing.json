@@ -116,7 +116,12 @@
     {
       "name": "shop",
       "url": "https://aethermoore.com/shop.html",
-      "purpose": "Simple buy shelf: Amazon books, $29 Stripe packs, Math Ledger sample, hire."
+      "purpose": "Buy shelf: the $500 governance snapshot, Amazon books, and shirt drawings that are not for sale until a printer ships them."
+    },
+    {
+      "name": "shirts",
+      "url": "https://aethermoore.com/shirts.html",
+      "purpose": "Two shirt drawings. The page does not take payment. A printer is not connected."
     },
     {
       "name": "about",
@@ -276,6 +281,11 @@
       "intent": "shop_or_buy",
       "keywords": ["shop", "buy", "purchase", "stripe", "checkout", "store", "price", "how much"],
       "target": "https://aethermoore.com/shop.html"
+    },
+    {
+      "intent": "shirts",
+      "keywords": ["shirt", "t-shirt", "tshirt", "tee", "merch", "do math not meth", "fractal shirt", "eye fractal"],
+      "target": "https://aethermoore.com/shirts.html"
     },
     {
       "intent": "about_or_trust",
