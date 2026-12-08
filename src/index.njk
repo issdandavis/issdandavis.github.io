@@ -1,0 +1,51 @@
+---
+layout: base.njk
+title: AetherMoore
+description: Books, governed AI tooling, and research by Issac Daniel Davis. Four published books and a 14-layer security framework, from Port Angeles, Washington.
+---
+
+<div class="wrap">
+
+  <section class="hero" style="border-top:none">
+    <p class="eyebrow">Issac Daniel Davis &middot; Port Angeles, WA</p>
+    <h1>I write books and build <em>governed AI systems</em>.</h1>
+    <p class="lede">Four books, three of them on Amazon today. A 14-layer security framework that ships as a real package on npm and PyPI. Everything here is either finished or honestly labelled as not.</p>
+    <div class="btns" style="margin-top:1.8rem">
+      <a class="btn" href="/books/">Start with the books</a>
+      <a class="btn btn-quiet" href="/work/">Hire me &middot; buy a pack</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="head">
+      <p class="eyebrow">Five places to go</p>
+      <h2>Pick a door</h2>
+    </div>
+    <div class="doors">
+      {%- for item in site.nav %}
+      <a class="door" href="{{ item.url }}">
+        <span class="slug">{{ item.url }}</span>
+        <h3>{{ item.label }}</h3>
+        <p>{{ item.blurb }}</p>
+      </a>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section>
+    <div class="head">
+      <p class="eyebrow">Numbers that are checkable</p>
+      <h2>What actually exists</h2>
+    </div>
+    <div class="proof">
+      <div><b>4</b><span>books written, 3 published</span></div>
+      <div><b>14</b><span>pipeline layers, shipping on npm and PyPI</span></div>
+      <div><b>6</b><span>sacred tongues in the tokenizer</span></div>
+      <div><b>1</b><span>patent application, filed and pending</span></div>
+    </div>
+    <p style="margin-top:1.2rem;font-size:.86rem;color:var(--dim);max-width:44rem">
+      Every number on this page links to something you can open. Nothing here is a projection.
+    </p>
+  </section>
+
+</div>

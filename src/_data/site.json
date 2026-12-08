@@ -1,0 +1,28 @@
+{
+  "name": "AetherMoore",
+  "author": "Issac Daniel Davis",
+  "place": "Port Angeles, WA",
+  "email": "aethermoregames@pm.me",
+  "patent": "USPTO #63/961,403, filed 2026-01-15 — filed and pending, not granted.",
+
+  "nav": [
+    { "label": "Books",  "url": "/books/",  "blurb": "Four books" },
+    { "label": "Work",   "url": "/work/",   "blurb": "Hire and buy" },
+    { "label": "Lab",    "url": "/lab/",    "blurb": "Demos and research" },
+    { "label": "Studio", "url": "/studio/", "blurb": "Polly and Clay Studio" },
+    { "label": "About",  "url": "/about/",  "blurb": "Who and what's filed" }
+  ],
+
+  "amazon": {
+    "author_store": "https://www.amazon.com/stores/Issac-Daniel-Davis/author/B0H1W2JP1N"
+  },
+
+  "elsewhere": [
+    { "label": "GitHub",       "url": "https://github.com/issdandavis/SCBE-AETHERMOORE" },
+    { "label": "Hugging Face", "url": "https://huggingface.co/issdandavis" },
+    { "label": "npm",          "url": "https://www.npmjs.com/package/scbe-aethermoore" },
+    { "label": "PyPI",         "url": "https://pypi.org/project/scbe-aethermoore/" },
+    { "label": "YouTube",      "url": "https://www.youtube.com/@id8461" },
+    { "label": "Amazon",       "url": "https://www.amazon.com/stores/Issac-Daniel-Davis/author/B0H1W2JP1N" }
+  ]
+}
