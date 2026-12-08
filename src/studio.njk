@@ -1,0 +1,60 @@
+---
+layout: base.njk
+permalink: /studio/preview/
+title: Studio
+description: Clay Studio with Polly built in — code execution, AI plugins, and the assistant that routes you, in one place.
+---
+
+<div class="wrap">
+
+  <section class="hero" style="border-top:none;padding-bottom:2.4rem">
+    <p class="eyebrow">Polly + Clay Studio, merged</p>
+    <h1>Studio</h1>
+    <p class="lede">Polly used to live on one page and the Studio on another. They were one product wearing two URLs. Now Polly is the rail and the Studio is the room.</p>
+    <div class="btns" style="margin-top:1.6rem">
+      <a class="btn" href="/studio/">Open the Studio</a>
+      <a class="btn btn-quiet" href="/work/">Have Polly scope a build instead</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="head">
+      <p class="eyebrow">What Polly does</p>
+      <h2>Ask before you dig</h2>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">Route</span><h3>Find the right thing</h3>
+        <p>Tools, packs, manuals, support, research, or the books — Polly points you at one, instead of making you read a nav.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Scope</span><h3>Price a custom build</h3>
+        <p>Describe what you need. Polly turns it into a scope you can email over, before anyone gets on a call.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Handoff</span><h3>Copy a task packet</h3>
+        <p>Export the conversation as a JSON task packet that drops straight into Cursor or Codex.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head">
+      <p class="eyebrow">What the Studio does</p>
+      <h2>Real execution, not a mock</h2>
+    </div>
+    <div class="cards">
+      <div class="card"><span class="tag">Editor</span><h3>Write and run</h3><p>File tree, search, source control, and a run-and-debug panel with variables, call stack, and breakpoints.</p></div>
+      <div class="card"><span class="tag">Plugins</span><h3>Twenty tools</h3><p>Web scraper, security review, chart generator, SQL optimizer, transcript tools, and more.</p></div>
+      <div class="card"><span class="tag">Socket</span><h3>Connect a model</h3><p>readFile, writeFile, runCommand, listFiles, search — exposed to whichever model you point at it.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="notice">
+      <p class="eyebrow">Build note, not customer copy</p>
+      <p>This is the merge landing page. Two things still block shipping it: <code>studio/index.html</code> is a single 335 KB file that needs splitting into shell, panels, and plugin registry before Polly's rail goes in; and the AI socket currently renders a <strong>disconnected</strong> status dot on load, which reads as abandoned to a first-time visitor. Wire it or hide it.</p>
+    </div>
+  </section>
+
+</div>
