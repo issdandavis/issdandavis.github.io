@@ -1,0 +1,26 @@
+{
+  "name": "issdandavis.github.io",
+  "version": "1.0.0",
+  "description": "> Source for [aethermoore.com](https://aethermoore.com), deployed through GitHub Pages.",
+  "main": "arena.js",
+  "scripts": {
+    "build": "eleventy",
+    "serve": "eleventy --serve",
+    "test": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/issdandavis/issdandavis.github.io.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/issdandavis/issdandavis.github.io/issues"
+  },
+  "homepage": "https://github.com/issdandavis/issdandavis.github.io#readme",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.6"
+  }
+}

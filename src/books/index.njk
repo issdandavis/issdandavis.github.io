@@ -1,0 +1,43 @@
+---
+layout: base.njk
+title: Books
+description: Four books by Issac Daniel Davis — The Six Tongues Protocol, Witnessed, The Miracle Was the Memory, and The Dormant Sect.
+---
+
+<div class="wrap">
+
+  <section class="hero" style="border-top:none;padding-bottom:2.4rem">
+    <p class="eyebrow">Four books</p>
+    <h1>The writing</h1>
+    <p class="lede">Each book gets its own palette, drawn from the book. Click one and the site changes colour — that's how you know which world you're standing in.</p>
+  </section>
+
+  <section style="border-top:none;padding-top:0">
+    <div class="shelf">
+      {%- for b in books %}
+      <a class="shelfitem" href="/books/{{ b.slug }}/"
+         style="--sw:{% if b.theme == 'six' %}#8590ff{% elif b.theme == 'witnessed' %}#7f9db0{% elif b.theme == 'miracle' %}#c9a227{% else %}#6f9c86{% endif %}">
+        <span class="swatch" style="background:{% if b.theme == 'six' %}#07070f;color:#8590ff{% elif b.theme == 'witnessed' %}#0a0a0b;color:#7f9db0{% elif b.theme == 'miracle' %}#0d0b07;color:#c9a227{% else %}#080c0b;color:#6f9c86{% endif %}">{{ b.theme }}</span>
+        <span class="meta">
+          <span class="genre">{{ b.genre }} &middot; {{ b.words }}{% if b.status == "draft" %} &middot; draft{% endif %}</span>
+          <h3>{{ b.title }}</h3>
+          <p>{{ b.hook }}</p>
+        </span>
+        <span class="go">Read more &rarr;</span>
+      </a>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section>
+    <div class="head">
+      <p class="eyebrow">All of it in one place</p>
+      <h2>Amazon author store</h2>
+    </div>
+    <p class="lede" style="font-size:1rem">Every published title, in one listing.</p>
+    <div class="btns" style="margin-top:1.2rem">
+      <a class="btn" href="{{ site.amazon.author_store }}" rel="noopener">Open the author store</a>
+    </div>
+  </section>
+
+</div>

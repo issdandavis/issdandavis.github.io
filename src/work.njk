@@ -1,0 +1,72 @@
+---
+layout: base.njk
+permalink: /work/
+title: Work
+description: Hire Issac Daniel Davis for fixed-scope AI governance work, or buy a $29 digital pack. One price ladder, three tiers.
+---
+
+<div class="wrap">
+
+  <section class="hero" style="border-top:none;padding-bottom:2.4rem">
+    <p class="eyebrow">One ladder, three rungs</p>
+    <h1>Buy a pack, or hire me.</h1>
+    <p class="lede">Stripe for the digital packs. A thirty-minute call, then a fixed quote, for anything bigger. No pipeline lecture required to get a price.</p>
+  </section>
+
+  <section>
+    <div class="head">
+      <p class="eyebrow">Rung one &middot; $29, instant</p>
+      <h2>Digital packs</h2>
+      <p class="lede" style="font-size:1rem">One-time payment, ZIP delivery, buyer manual included.</p>
+    </div>
+    <div class="cards">
+      {%- for p in products.packs %}
+      <div class="card">
+        <span class="tag">{{ p.cadence }}</span>
+        <h3>{{ p.name }}</h3>
+        <p>{{ p.blurb }}</p>
+        <span class="price">${{ p.price }} <small>ONE-TIME</small></span>
+        <a class="btn" href="{{ p.buy }}" rel="noopener">Buy {{ p.name }}</a>
+      </div>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section>
+    <div class="head">
+      <p class="eyebrow">Rung two &middot; ongoing</p>
+      <h2>Solutions</h2>
+      <p class="lede" style="font-size:1rem">Outcomes, not plumbing. You are not buying governance — you are buying the thing governance lets you stop worrying about.</p>
+    </div>
+    <div class="cards">
+      {%- for s in products.solutions %}
+      <div class="card">
+        <span class="tag">{{ s.range }}</span>
+        <h3>{{ s.name }}</h3>
+        <p>{{ s.blurb }}</p>
+        <a class="btn btn-quiet" href="{{ s.url }}">See the detail</a>
+      </div>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section>
+    <div class="head">
+      <p class="eyebrow">Rung three &middot; custom</p>
+      <h2>Hire me directly</h2>
+    </div>
+    <p class="lede" style="font-size:1.02rem">Website assistant, governed AI wiring, automation, or a productized package fitted to your stack. Scoping call first, fixed quote after — I do not bill hourly against a vague brief.</p>
+    <div class="btns" style="margin-top:1.4rem">
+      <a class="btn" href="mailto:{{ site.email }}?subject=Scoping%20call">Email to start</a>
+      <a class="btn btn-quiet" href="/about/">Trust facts first</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="notice">
+      <p class="eyebrow">What I will not do</p>
+      <p>Claim attacks are impossible. Risk can be priced, logged, and contained — not magically erased. If someone quotes you a number that says otherwise, that is the number to ask about.</p>
+    </div>
+  </section>
+
+</div>

@@ -1,0 +1,45 @@
+{
+  "packs": [
+    {
+      "name": "AI Governance Toolkit",
+      "price": "29",
+      "cadence": "one-time",
+      "blurb": "Templates, decision records, setup guidance, buyer manual, and a support path.",
+      "buy": "https://buy.stripe.com/cNibJ25Ca2TJ9gQ3a6dby06"
+    },
+    {
+      "name": "AI Security Training Vault",
+      "price": "29",
+      "cadence": "one-time",
+      "blurb": "Training data materials, benchmarks, and notebook-oriented workflows.",
+      "buy": "https://buy.stripe.com/28E8wQ5Cacuj64EaCydby0g"
+    },
+    {
+      "name": "HYDRA Agent Templates",
+      "price": "29",
+      "cadence": "one-time",
+      "blurb": "Ready agent roles and packet patterns for small governed swarms.",
+      "buy": "https://buy.stripe.com/6oUeVe5Ca2TJdx6262dby08"
+    }
+  ],
+  "solutions": [
+    {
+      "name": "CX Refund Guardrail",
+      "range": "$500–5K / month",
+      "blurb": "Policy-enforcement middleware that sits between your support agent and your refund system, so the model cannot approve what policy forbids.",
+      "url": "/cx-guardrail.html"
+    },
+    {
+      "name": "ISO 42001 Evidence Service",
+      "range": "$50–150K / year",
+      "blurb": "The documentation and audit trail an AI management system certification actually asks for, produced from your running system rather than written after the fact.",
+      "url": "/iso-42001.html"
+    },
+    {
+      "name": "AI Red Team",
+      "range": "$5–50K / engagement",
+      "blurb": "Adversarial testing against your deployed agents, scored by failure layer rather than by pass/fail.",
+      "url": "/red-team.html"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+---
+layout: base.njk
+pagination:
+  data: books
+  size: 1
+  alias: b
+permalink: "/books/{{ b.slug }}/"
+eleventyComputed:
+  title: "{{ b.title }}"
+  description: "{{ b.hook }}"
+  theme: "{{ b.theme }}"
+---
+
+<div class="wrap">
+
+  <section class="bookhero" style="border-top:none">
+    <div class="stack">
+      <p class="eyebrow">{{ b.series }} &middot; {{ b.genre }}</p>
+      <h1>{{ b.title }}</h1>
+      <p class="pull" style="margin-top:.6rem">{{ b.hook }}</p>
+      <p style="margin-top:.9rem;color:var(--muted)">{{ b.blurb }}</p>
+
+      <div style="margin-top:.6rem">
+        <span class="statusflag">{% if b.status == "draft" %}Draft complete &middot; unpublished{% else %}Published{% endif %}</span>
+      </div>
+
+      <div class="btns" style="margin-top:1.3rem">
+        {%- if b.buy %}
+        <a class="btn" href="{{ b.buy }}" rel="noopener">{{ b.buy_label }}</a>
+        {%- else %}
+        <span class="btn" aria-disabled="true">{{ b.buy_label }}</span>
+        {%- endif %}
+        {%- for x in b.extra %}
+        <a class="btn btn-quiet" href="{{ x.url }}" rel="noopener">{{ x.label }}</a>
+        {%- endfor %}
+        <a class="btn btn-quiet" href="/books/">All four books</a>
+      </div>
+    </div>
+
+    <div class="art">
+      {%- if b.cover %}
+      <img class="cover" src="{{ b.cover }}" alt="{{ b.title }} cover" width="300" height="450" loading="eager">
+      {%- else %}
+      <div class="nocover">{{ b.title }}</div>
+      {%- endif %}
+    </div>
+  </section>
+
+  <section>
+    <div class="head">
+      <p class="eyebrow">Why it looks like this</p>
+      <h2>{{ b.words }}</h2>
+    </div>
+    <p class="lede" style="font-size:1.02rem">{{ b.why }}</p>
+
+    {%- if b.audio %}
+    <div style="margin-top:1.6rem" class="stack">
+      <p class="eyebrow">Chapter one, read aloud</p>
+      <audio controls preload="none" src="{{ b.audio }}">Your browser does not support audio playback.</audio>
+    </div>
+    {%- endif %}
+
+    {%- if b.buy_warning %}
+    <div class="notice" style="margin-top:1.8rem">
+      <p class="eyebrow">Needs fixing before launch</p>
+      <p>{{ b.buy_warning }}</p>
+    </div>
+    {%- endif %}
+
+    {%- if b.copy_needed %}
+    <div class="notice" style="margin-top:1.2rem">
+      <p class="eyebrow">Placeholder</p>
+      <p>{{ b.copy_needed }}</p>
+    </div>
+    {%- endif %}
+  </section>
+
+</div>

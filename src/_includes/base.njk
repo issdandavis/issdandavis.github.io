@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"{% if theme %} data-book="{{ theme }}"{% endif %}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}{% if title != site.name %} · {{ site.name }}{% endif %}</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="https://aethermoore.com{{ page.url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="/static/v2.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="brand" href="/">AetherMoore</a>
+    <nav class="sitenav" aria-label="Primary">
+      {%- for item in site.nav %}
+      <a href="{{ item.url }}"{% if page.url == item.url or (item.url != "/" and page.url.startsWith(item.url)) %} aria-current="page"{% endif %}>{{ item.label }}</a>
+      {%- endfor %}
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+{{ content | safe }}
+</main>
+
+<footer class="sitefoot">
+  <div class="wrap sitefoot-inner">
+    <div class="stack" style="gap:.7rem">
+      <p class="eyebrow">{{ site.name }}</p>
+      <p class="fine">{{ site.author }} &middot; {{ site.place }}<br>{{ site.patent }}</p>
+    </div>
+    <div class="stack" style="gap:.7rem">
+      <p class="eyebrow">Elsewhere</p>
+      <div class="links">
+        {%- for l in site.elsewhere %}
+        <a href="{{ l.url }}" rel="noopener">{{ l.label }}</a>
+        {%- endfor %}
+        <a href="mailto:{{ site.email }}">Email</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
