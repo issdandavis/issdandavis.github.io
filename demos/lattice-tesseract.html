@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lattice Hypercube / Hypertorus · configurable n-grid</title>
+  <meta name="description" content="4D hypercube (tesseract) or hypertorus (T^4) on a configurable gridded lattice. Subdivision n defines n×n×n cube cells; torus mode wraps every axis." />
+  <link rel="canonical" href="https://aethermoore.com/demos/lattice-tesseract.html" />
+  <style>
+    :root {
+      --bg: #05080c;
+      --panel: rgba(12, 22, 28, 0.92);
+      --line: rgba(120, 220, 200, 0.2);
+      --text: #e8fff8;
+      --muted: #8fb5aa;
+      --mint: #7dffc8;
+      --gold: #ffd27a;
+      --aqua: #6ed8ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(ellipse at 20% 10%, rgba(110, 216, 255, 0.08), transparent 40%),
+        radial-gradient(ellipse at 80% 90%, rgba(125, 255, 200, 0.06), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      overflow: hidden;
+    }
+    .shell {
+      display: grid;
+      grid-template-columns: minmax(240px, 300px) 1fr;
+      height: 100vh;
+    }
+    @media (max-width: 800px) {
+      .shell { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+      aside { max-height: 42vh; overflow: auto; }
+    }
+    aside {
+      border-right: 1px solid var(--line);
+      background: var(--panel);
+      padding: 18px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    h1 {
+      font-size: 15px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mint);
+      font-weight: 700;
+    }
+    .sub { font-size: 12px; color: var(--muted); line-height: 1.45; }
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dim, var(--muted));
+    }
+    label .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    label .val {
+      font-family: ui-monospace, Consolas, monospace;
+      color: var(--gold);
+      font-size: 13px;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--mint); }
+    .checks { display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted); text-transform: none; letter-spacing: 0; }
+    .checks label { flex-direction: row; align-items: center; gap: 8px; text-transform: none; letter-spacing: 0; font-size: 13px; }
+    .stat {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11px;
+      color: var(--aqua);
+      line-height: 1.55;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(0,0,0,0.25);
+    }
+    .hint { font-size: 11px; color: var(--muted); line-height: 1.4; }
+    a { color: var(--aqua); }
+    main { position: relative; min-height: 0; }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+    canvas:active { cursor: grabbing; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside>
+      <div>
+        <h1>Lattice 4-manifold</h1>
+        <p class="sub" id="blurb">
+          Dual topology lattice aligned to the filed stack:
+          <strong style="color:var(--mint)">hypercube</strong> (tesseract mesh / TLCFI routes)
+          or <strong style="color:var(--gold)">hypertorus</strong>
+          (T⁴ · stack <strong>L5 Hyper-Torus</strong>).
+          Subdivision <strong style="color:var(--gold)">n</strong> sets grid density.
+          Patent gate: PBHG · TLCFI · fail-to-noise · Lyapunov
+          (<code style="color:var(--aqua)">lattice_patent_gate.py</code>).
+        </p>
+      </div>
+
+      <label>
+        <span class="row"><span>Topology</span><span class="val" id="topoVal">hypercube</span></span>
+        <select id="topology" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:#0a1214;color:var(--text);font-size:13px;">
+          <option value="hypercube" selected>Hypercube (tesseract / TLCFI mesh)</option>
+          <option value="hypertorus">Hypertorus T⁴ (L5 Hyper-Torus)</option>
+        </select>
+      </label>
+
+      <div class="checks">
+        <label><input type="checkbox" id="showPBHG" checked /> Color nodes by PBHG d_H (from core)</label>
+        <label><input type="checkbox" id="showPath" checked /> Highlight TLCFI sample path</label>
+      </div>
+
+      <label>
+        <span class="row"><span>Lattice subdivision n</span><span class="val" id="nVal">4</span></span>
+        <input id="n" type="range" min="1" max="12" step="1" value="4" />
+      </label>
+
+      <label>
+        <span class="row"><span>Perspective (w-depth)</span><span class="val" id="perspVal">2.8</span></span>
+        <input id="persp" type="range" min="1.4" max="6" step="0.1" value="2.8" />
+      </label>
+
+      <label>
+        <span class="row"><span>Auto-spin</span><span class="val" id="spinVal">on</span></span>
+        <input id="spin" type="range" min="0" max="1" step="1" value="1" />
+      </label>
+
+      <label>
+        <span class="row"><span>Edge thickness</span><span class="val" id="thickVal">1.2</span></span>
+        <input id="thick" type="range" min="0.5" max="3" step="0.1" value="1.2" />
+      </label>
+
+      <div class="checks">
+        <label><input type="checkbox" id="showFaces" checked /> Shade cube faces (3-cells)</label>
+        <label><input type="checkbox" id="showNodes" /> Draw lattice nodes</label>
+        <label><input type="checkbox" id="colorByAxis" checked /> Color edges by 4D axis</label>
+      </div>
+
+      <div class="stat" id="stats">…</div>
+      <p class="hint">
+        Drag to orbit · scroll to zoom · n is the grid resolution along each of the 4 axes.
+        <br /><a href="../videos.html">Videos</a> · <a href="../architecture.html">Architecture</a>
+      </p>
+    </aside>
+    <main>
+      <canvas id="c" aria-label="Lattice tesseract projection"></canvas>
+    </main>
+  </div>
+
+  <script>
+/**
+ * Lattice hypercube / hypertorus
+ * ------------------------------
+ * hypercube:  (i,j,k,l) ∈ {0..n}^4  → (n+1)^4 verts, no wrap  (classic tesseract at n=1)
+ * hypertorus: (i,j,k,l) ∈ {0..n-1}^4 → n^4 verts, edges wrap mod n  (discrete T^4)
+ * Cubes: unit 3-cells; torus corners also wrap.
+ * Projection: rotate in 4D planes, perspective w→3D, then 3D→2D.
+ */
+(function () {
+  "use strict";
+
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+
+  const ui = {
+    n: document.getElementById("n"),
+    nVal: document.getElementById("nVal"),
+    topology: document.getElementById("topology"),
+    topoVal: document.getElementById("topoVal"),
+    persp: document.getElementById("persp"),
+    perspVal: document.getElementById("perspVal"),
+    spin: document.getElementById("spin"),
+    spinVal: document.getElementById("spinVal"),
+    thick: document.getElementById("thick"),
+    thickVal: document.getElementById("thickVal"),
+    showFaces: document.getElementById("showFaces"),
+    showNodes: document.getElementById("showNodes"),
+    colorByAxis: document.getElementById("colorByAxis"),
+    showPBHG: document.getElementById("showPBHG"),
+    showPath: document.getElementById("showPath"),
+    stats: document.getElementById("stats"),
+  };
+
+  // Patent PBHG constants (primary names — do not rename)
+  const PHI = (1 + Math.sqrt(5)) / 2;
+  const T_TRUST = 0.30;
+  const T_TRESPASS = 1.50;
+
+  const state = {
+    n: 4,
+    topology: "hypercube", // "hypercube" | "hypertorus"
+    persp: 2.8,
+    spin: true,
+    thick: 1.2,
+    showFaces: true,
+    showNodes: false,
+    colorByAxis: true,
+    showPBHG: true,
+    showPath: true,
+    // 4D rotation angles (radians)
+    aXY: 0.3,
+    aXZ: 0.2,
+    aXW: 0.15,
+    aYZ: 0.1,
+    aYW: 0.25,
+    aZW: 0.05,
+    // view
+    zoom: 1,
+    rotY: 0.4,
+    rotX: 0.25,
+    // drag
+    dragging: false,
+    lastX: 0,
+    lastY: 0,
+  };
+
+  // Axis colors (edges that step along that 4D axis)
+  const AXIS_COLOR = [
+    "rgba(125,255,200,0.85)", // x
+    "rgba(110,216,255,0.85)", // y
+    "rgba(255,210,122,0.85)", // z
+    "rgba(196,156,255,0.9)",  // w
+  ];
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const r = canvas.parentElement.getBoundingClientRect();
+    canvas.width = Math.max(1, Math.floor(r.width * dpr));
+    canvas.height = Math.max(1, Math.floor(r.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  // --- lattice build (hypercube | hypertorus) ---
+  function buildLattice(n, topology) {
+    const wrap = topology === "hypertorus";
+    // hypercube: m = n+1 nodes, no wrap; hypertorus: m = n nodes, wrap
+    const m = wrap ? n : n + 1;
+    const verts = [];
+
+    for (let l = 0; l < m; l++) {
+      for (let k = 0; k < m; k++) {
+        for (let j = 0; j < m; j++) {
+          for (let i = 0; i < m; i++) {
+            if (!wrap) {
+              // linear [-1,1]^4
+              const den = Math.max(n, 1);
+              verts.push([
+                (2 * i) / den - 1,
+                (2 * j) / den - 1,
+                (2 * k) / den - 1,
+                (2 * l) / den - 1,
+              ]);
+            } else {
+              // Clifford-style T²×T² proxy embed in R^4 (wrap visible as closed loops)
+              const th0 = (2 * Math.PI * i) / n;
+              const th1 = (2 * Math.PI * j) / n;
+              const th2 = (2 * Math.PI * k) / n;
+              const th3 = (2 * Math.PI * l) / n;
+              const r0 = 0.55 + 0.25 * Math.cos(th2);
+              const r1 = 0.55 + 0.25 * Math.cos(th3);
+              let x = r0 * Math.cos(th0) + 0.12 * Math.cos(th2 + th0);
+              let y = r0 * Math.sin(th0);
+              let z = r1 * Math.cos(th1) + 0.12 * Math.sin(th3 + th1);
+              let w = r1 * Math.sin(th1);
+              verts.push([x, y, z, w]);
+            }
+          }
+        }
+      }
+    }
+
+    function idx(i, j, k, l) {
+      return i + m * (j + m * (k + m * l));
+    }
+    function mod(a) {
+      return ((a % m) + m) % m;
+    }
+
+    const edges = [];
+    for (let l = 0; l < m; l++) {
+      for (let k = 0; k < m; k++) {
+        for (let j = 0; j < m; j++) {
+          for (let i = 0; i < m; i++) {
+            const a = idx(i, j, k, l);
+            if (wrap) {
+              edges.push({ a, b: idx(mod(i + 1), j, k, l), axis: 0 });
+              edges.push({ a, b: idx(i, mod(j + 1), k, l), axis: 1 });
+              edges.push({ a, b: idx(i, j, mod(k + 1), l), axis: 2 });
+              edges.push({ a, b: idx(i, j, k, mod(l + 1)), axis: 3 });
+            } else {
+              if (i + 1 < m) edges.push({ a, b: idx(i + 1, j, k, l), axis: 0 });
+              if (j + 1 < m) edges.push({ a, b: idx(i, j + 1, k, l), axis: 1 });
+              if (k + 1 < m) edges.push({ a, b: idx(i, j, k + 1, l), axis: 2 });
+              if (l + 1 < m) edges.push({ a, b: idx(i, j, k, l + 1), axis: 3 });
+            }
+          }
+        }
+      }
+    }
+
+    const cubes = [];
+    const freeTriples = [
+      [0, 1, 2],
+      [0, 1, 3],
+      [0, 2, 3],
+      [1, 2, 3],
+    ];
+    // fixed slices: hypercube 0..m-1; hypertorus 0..n-1 (= m)
+    const fRange = m;
+    const cellRange = n;
+
+    for (const free of freeTriples) {
+      const fixed = [0, 1, 2, 3].find((a) => !free.includes(a));
+      for (let f = 0; f < fRange; f++) {
+        for (let c0 = 0; c0 < cellRange; c0++) {
+          for (let c1 = 0; c1 < cellRange; c1++) {
+            for (let c2 = 0; c2 < cellRange; c2++) {
+              const base = [0, 0, 0, 0];
+              base[fixed] = f;
+              base[free[0]] = c0;
+              base[free[1]] = c1;
+              base[free[2]] = c2;
+              const corners = [];
+              for (let mask = 0; mask < 8; mask++) {
+                const p = base.slice();
+                p[free[0]] += mask & 1 ? 1 : 0;
+                p[free[1]] += mask & 2 ? 1 : 0;
+                p[free[2]] += mask & 4 ? 1 : 0;
+                if (wrap) {
+                  p[0] = mod(p[0]);
+                  p[1] = mod(p[1]);
+                  p[2] = mod(p[2]);
+                  p[3] = mod(p[3]);
+                }
+                corners.push(idx(p[0], p[1], p[2], p[3]));
+              }
+              cubes.push({ corners, free, fixed, f });
+            }
+          }
+        }
+      }
+    }
+
+    const faceDefs = [
+      [0, 1, 2, 0],
+      [0, 1, 2, 1],
+      [0, 2, 1, 0],
+      [0, 2, 1, 1],
+      [1, 2, 0, 0],
+      [1, 2, 0, 1],
+    ];
+    const faces = [];
+    for (const cube of cubes) {
+      for (const [ba, bb, bf, fv] of faceDefs) {
+        const order = [
+          [0, 0],
+          [1, 0],
+          [1, 1],
+          [0, 1],
+        ];
+        const vertsQ = order.map(([u, v]) => {
+          let mask = 0;
+          if (u) mask |= 1 << ba;
+          if (v) mask |= 1 << bb;
+          if (fv) mask |= 1 << bf;
+          return cube.corners[mask];
+        });
+        faces.push({ v: vertsQ, free: cube.free, fixed: cube.fixed });
+      }
+    }
+
+    return {
+      n,
+      m,
+      topology,
+      wrap,
+      verts,
+      edges,
+      cubes,
+      faces,
+      vertexCount: verts.length,
+      edgeCount: edges.length,
+      cubeCount: cubes.length,
+      faceCount: faces.length,
+    };
+  }
+
+  let lattice = buildLattice(state.n, state.topology);
+
+  function rebuild() {
+    // hypertorus needs n>=2 for a real cycle; clamp UI min when torus
+    if (state.topology === "hypertorus" && state.n < 2) {
+      state.n = 2;
+      ui.n.value = "2";
+      ui.nVal.textContent = "2";
+    }
+    lattice = buildLattice(state.n, state.topology);
+    updateStats();
+  }
+
+  function updateStats() {
+    const L = lattice;
+    if (L.wrap) {
+      ui.stats.textContent =
+        `topology = hypertorus T⁴\n` +
+        `stack layer = L5 Hyper-Torus\n` +
+        `n = ${L.n}  (wrap)\n` +
+        `vertices  n⁴ = ${L.vertexCount}\n` +
+        `edges     4 n⁴ = ${L.edgeCount}\n` +
+        `unit cubes 4 n⁴ = ${L.cubeCount}\n` +
+        `primaries: PBHG·TLCFI·fail-to-noise·Lyapunov`;
+    } else {
+      ui.stats.textContent =
+        `topology = hypercube\n` +
+        `TLCFI mesh (legal routes)\n` +
+        `n = ${L.n}\n` +
+        `vertices  (n+1)⁴ = ${L.vertexCount}\n` +
+        `edges     4 n (n+1)³ = ${L.edgeCount}\n` +
+        `unit cubes 4 (n+1) n³ = ${L.cubeCount}\n` +
+        `primaries: PBHG·TLCFI·fail-to-noise·Lyapunov`;
+    }
+  }
+  updateStats();
+
+  // --- 4D / 3D math ---
+  function rot4(p, a, i, j) {
+    const c = Math.cos(a), s = Math.sin(a);
+    const out = p.slice();
+    out[i] = p[i] * c - p[j] * s;
+    out[j] = p[i] * s + p[j] * c;
+    return out;
+  }
+
+  function project4to2(p4) {
+    let p = p4.slice();
+    p = rot4(p, state.aXY, 0, 1);
+    p = rot4(p, state.aXZ, 0, 2);
+    p = rot4(p, state.aXW, 0, 3);
+    p = rot4(p, state.aYZ, 1, 2);
+    p = rot4(p, state.aYW, 1, 3);
+    p = rot4(p, state.aZW, 2, 3);
+
+    // perspective from w into 3D (soft clamp near singularity)
+    const d4 = state.persp;
+    const w = p[3];
+    let den = d4 - w;
+    if (Math.abs(den) < 1e-4) den = (den < 0 ? -1 : 1) * 1e-4;
+    const s4 = d4 / den;
+    let x = p[0] * s4;
+    let y = p[1] * s4;
+    let z = p[2] * s4;
+
+    // view rotation in 3D
+    const cy = Math.cos(state.rotY), sy = Math.sin(state.rotY);
+    const cx = Math.cos(state.rotX), sx = Math.sin(state.rotX);
+    let x1 = x * cy - z * sy;
+    let z1 = x * sy + z * cy;
+    let y1 = y * cx - z1 * sx;
+    z1 = y * sx + z1 * cx;
+
+    // perspective 3D → 2D
+    const d3 = 3.2;
+    const s3 = (d3 / (d3 - z1)) * 180 * state.zoom;
+    const cssW = canvas.width / (window.devicePixelRatio || 1);
+    const cssH = canvas.height / (window.devicePixelRatio || 1);
+    return {
+      x: cssW / 2 + x1 * s3,
+      y: cssH / 2 - y1 * s3,
+      z: z1,
+      w,
+      depth: z1 + w * 0.35,
+    };
+  }
+
+  // --- interaction ---
+  canvas.addEventListener("pointerdown", (e) => {
+    state.dragging = true;
+    state.lastX = e.clientX;
+    state.lastY = e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener("pointerup", () => { state.dragging = false; });
+  canvas.addEventListener("pointercancel", () => { state.dragging = false; });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!state.dragging) return;
+    const dx = e.clientX - state.lastX;
+    const dy = e.clientY - state.lastY;
+    state.lastX = e.clientX;
+    state.lastY = e.clientY;
+    state.rotY += dx * 0.008;
+    state.rotX += dy * 0.008;
+  });
+  canvas.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    state.zoom *= e.deltaY > 0 ? 0.94 : 1.06;
+    state.zoom = Math.max(0.35, Math.min(3.5, state.zoom));
+  }, { passive: false });
+
+  function bindRange(id, key, fmt, onChange) {
+    const el = ui[id];
+    const label = ui[id + "Val"] || ui[key + "Val"];
+    el.addEventListener("input", () => {
+      let v = Number(el.value);
+      if (key === "spin") {
+        state.spin = v === 1;
+        if (label) label.textContent = state.spin ? "on" : "off";
+      } else {
+        state[key] = v;
+        if (label) label.textContent = fmt ? fmt(v) : String(v);
+      }
+      if (onChange) onChange();
+    });
+  }
+  bindRange("n", "n", (v) => String(v), rebuild);
+  bindRange("persp", "persp", (v) => v.toFixed(1));
+  bindRange("spin", "spin");
+  bindRange("thick", "thick", (v) => v.toFixed(1));
+  ui.showFaces.addEventListener("change", () => { state.showFaces = ui.showFaces.checked; });
+  ui.showNodes.addEventListener("change", () => { state.showNodes = ui.showNodes.checked; });
+  ui.colorByAxis.addEventListener("change", () => { state.colorByAxis = ui.colorByAxis.checked; });
+  ui.showPBHG.addEventListener("change", () => { state.showPBHG = ui.showPBHG.checked; });
+  ui.showPath.addEventListener("change", () => { state.showPath = ui.showPath.checked; });
+  ui.topology.addEventListener("change", () => {
+    state.topology = ui.topology.value;
+    ui.topoVal.textContent = state.topology;
+    // torus: n min 2; cube: n min 1
+    ui.n.min = state.topology === "hypertorus" ? "2" : "1";
+    rebuild();
+  });
+
+  // --- patent PBHG helpers (primary: d_H, breathing, wall) ---
+  function toBall(v) {
+    const n = Math.hypot(v[0], v[1], v[2], v[3]) || 1e-12;
+    const s = 0.93 * Math.tanh(n) / n;
+    return [v[0] * s, v[1] * s, v[2] * s, v[3] * s];
+  }
+  function dH(u, v) {
+    const uu = Math.min(u[0]*u[0]+u[1]*u[1]+u[2]*u[2]+u[3]*u[3], 1 - 1e-9);
+    const vv = Math.min(v[0]*v[0]+v[1]*v[1]+v[2]*v[2]+v[3]*v[3], 1 - 1e-9);
+    const dx = u[0]-v[0], dy = u[1]-v[1], dz = u[2]-v[2], dw = u[3]-v[3];
+    const arg = 1 + 2 * (dx*dx+dy*dy+dz*dz+dw*dw) / ((1-uu)*(1-vv));
+    return Math.acosh(Math.max(arg, 1));
+  }
+  function wallPhi(d) { return Math.pow(PHI, d); }
+
+  // TLCFI sample path: BFS along lattice edges from vertex 0
+  function tlcfiSamplePath(L, maxLen) {
+    const V = L.vertexCount;
+    const adj = Array.from({ length: V }, () => []);
+    for (const e of L.edges) {
+      adj[e.a].push(e.b);
+      adj[e.b].push(e.a);
+    }
+    const target = Math.min(V - 1, Math.max(1, Math.floor(V * 0.37)));
+    const prev = new Map([[0, -1]]);
+    const q = [0];
+    for (let qi = 0; qi < q.length && q.length < V; qi++) {
+      const u = q[qi];
+      if (u === target) break;
+      for (const v of adj[u]) {
+        if (!prev.has(v)) {
+          prev.set(v, u);
+          q.push(v);
+        }
+      }
+    }
+    if (!prev.has(target)) return [0];
+    const path = [target];
+    while (path[path.length - 1] !== 0) path.push(prev.get(path[path.length - 1]));
+    path.reverse();
+    return path.slice(0, maxLen || 32);
+  }
+
+  // --- draw ---
+  function frame(t) {
+    const cssW = canvas.width / (window.devicePixelRatio || 1);
+    const cssH = canvas.height / (window.devicePixelRatio || 1);
+    ctx.clearRect(0, 0, cssW, cssH);
+
+    // soft vignette grid
+    ctx.save();
+    ctx.strokeStyle = "rgba(125,255,200,0.04)";
+    ctx.lineWidth = 1;
+    const step = 40;
+    for (let x = 0; x < cssW; x += step) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, cssH); ctx.stroke();
+    }
+    for (let y = 0; y < cssH; y += step) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cssW, y); ctx.stroke();
+    }
+    ctx.restore();
+
+    if (state.spin) {
+      const s = 0.004;
+      state.aXY += s * 0.9;
+      state.aXW += s * 1.1;
+      state.aYZ += s * 0.7;
+      state.aZW += s * 1.3;
+      state.aYW += s * 0.5;
+    }
+
+    const L = lattice;
+    const proj = L.verts.map(project4to2);
+
+    // faces (painter's algorithm)
+    if (state.showFaces) {
+      const faceDraw = L.faces.map((f) => {
+        const pts = f.v.map((i) => proj[i]);
+        const depth = pts.reduce((s, p) => s + p.depth, 0) / pts.length;
+        return { f, pts, depth };
+      });
+      faceDraw.sort((a, b) => a.depth - b.depth);
+      for (const { pts, f } of faceDraw) {
+        // skip degenerate
+        const avgW = pts.reduce((s, p) => s + p.w, 0) / 4;
+        const alpha = 0.04 + 0.06 * (0.5 + 0.5 * Math.sin(avgW * 3 + f.fixed));
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < 4; i++) ctx.lineTo(pts[i].x, pts[i].y);
+        ctx.closePath();
+        ctx.fillStyle = `rgba(110, 200, 190, ${alpha.toFixed(3)})`;
+        ctx.fill();
+      }
+    }
+
+    // edges sorted by depth
+    const edgeDraw = L.edges.map((e) => {
+      const pa = proj[e.a], pb = proj[e.b];
+      return { e, pa, pb, depth: (pa.depth + pb.depth) / 2 };
+    });
+    edgeDraw.sort((a, b) => a.depth - b.depth);
+
+    for (const { e, pa, pb, depth } of edgeDraw) {
+      const near = 0.35 + 0.65 * (1 / (1 + Math.exp(-depth))); // soft depth cue
+      const base = state.colorByAxis ? AXIS_COLOR[e.axis] : "rgba(180,255,230,0.75)";
+      // inject alpha
+      const col = base.replace(/[\d.]+\)$/, `${(0.25 + 0.55 * near).toFixed(3)})`);
+      ctx.beginPath();
+      ctx.moveTo(pa.x, pa.y);
+      ctx.lineTo(pb.x, pb.y);
+      ctx.strokeStyle = col;
+      ctx.lineWidth = state.thick * (0.7 + 0.8 * near);
+      ctx.lineCap = "round";
+      ctx.stroke();
+    }
+
+    // PBHG: color nodes by d_H from trusted core (vertex 0), primary metric
+    if (state.showPBHG || state.showNodes) {
+      const core = toBall(L.verts[0]);
+      for (let i = 0; i < proj.length; i++) {
+        const p = proj[i];
+        const d = dH(toBall(L.verts[i]), core);
+        const r = state.showPBHG
+          ? 1.4 + 2.2 * Math.min(d / T_TRESPASS, 1.5)
+          : 1.2 + 1.8 / (1 + Math.exp(-p.depth));
+        // trust=mint, drift=gold, trespass=violet
+        let col;
+        if (d < T_TRUST) col = "rgba(125,255,200,0.75)";
+        else if (d < 0.80) col = "rgba(255,210,122,0.7)";
+        else col = "rgba(196,156,255,0.75)";
+        if (!state.showPBHG && state.showNodes) col = "rgba(255, 230, 160, 0.55)";
+        if (state.showPBHG || state.showNodes) {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+          ctx.fillStyle = col;
+          ctx.fill();
+        }
+      }
+    }
+
+    // TLCFI: highlight one legal topological path (primary mechanism)
+    if (state.showPath) {
+      const path = tlcfiSamplePath(L, 24);
+      ctx.beginPath();
+      for (let i = 0; i < path.length; i++) {
+        const p = proj[path[i]];
+        if (i === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
+      }
+      ctx.strokeStyle = "rgba(255, 120, 160, 0.95)";
+      ctx.lineWidth = state.thick * 2.4;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.stroke();
+      // endpoints
+      for (const id of [path[0], path[path.length - 1]]) {
+        const p = proj[id];
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255,120,160,0.95)";
+        ctx.fill();
+      }
+    }
+
+    // HUD — patent primaries + topology
+    const coreD = dH(toBall(L.verts[Math.min(1, L.verts.length - 1)]), toBall(L.verts[0]));
+    ctx.fillStyle = "rgba(140,200,180,0.5)";
+    ctx.font = "11px ui-monospace, Consolas, monospace";
+    const layer = L.wrap ? "L5 Hyper-Torus" : "tesseract mesh";
+    ctx.fillText(
+      `${L.topology} n=${L.n} · ${layer} · cubes=${L.cubeCount}`,
+      16,
+      cssH - 32
+    );
+    ctx.fillText(
+      `PBHG d_H(sample)≈${coreD.toFixed(3)}  wall φ^d≈${wallPhi(coreD).toFixed(2)}  ·  TLCFI path on`,
+      16,
+      cssH - 16
+    );
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+  </script>
+</body>
+</html>
