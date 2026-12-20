@@ -1,0 +1,7 @@
+exclude:
+  - src
+  - node_modules
+  - package.json
+  - package-lock.json
+  - eleventy.config.mjs
+  - .github
