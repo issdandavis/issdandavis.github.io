@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "drills_run": [
     "patrol",
     "security",
     "review"
   ],
   "patrol": {
-    "pages": 122,
-    "broken_links": 1
+    "pages": 123,
+    "broken_links": 0
   },
   "security": {
     "score": 2,
@@ -16,7 +16,7 @@
   "review": {
     "articles": 17,
     "research": 20,
-    "demos": 17
+    "demos": 18
   },
-  "sft_pairs_generated": 8
+  "sft_pairs_generated": 7
 }
