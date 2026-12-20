@@ -16,8 +16,8 @@ description: Four books by Issac Daniel Davis — The Six Tongues Protocol, Witn
     <div class="shelf">
       {%- for b in books %}
       <a class="shelfitem" href="/books/{{ b.slug }}/"
-         style="--sw:{% if b.theme == 'six' %}#8590ff{% elsif b.theme == 'witnessed' %}#7f9db0{% elsif b.theme == 'miracle' %}#c9a227{% else %}#6f9c86{% endif %}">
-        <span class="swatch" style="background:{% if b.theme == 'six' %}#07070f;color:#8590ff{% elsif b.theme == 'witnessed' %}#0a0a0b;color:#7f9db0{% elsif b.theme == 'miracle' %}#0d0b07;color:#c9a227{% else %}#080c0b;color:#6f9c86{% endif %}">{{ b.theme }}</span>
+         style="--sw:{% if b.theme == 'six' %}#8590ff{% elif b.theme == 'witnessed' %}#7f9db0{% elif b.theme == 'miracle' %}#c9a227{% else %}#6f9c86{% endif %}">
+        <span class="swatch" style="background:{% if b.theme == 'six' %}#07070f;color:#8590ff{% elif b.theme == 'witnessed' %}#0a0a0b;color:#7f9db0{% elif b.theme == 'miracle' %}#0d0b07;color:#c9a227{% else %}#080c0b;color:#6f9c86{% endif %}">{{ b.theme }}</span>
         <span class="meta">
           <span class="genre">{{ b.genre }} &middot; {{ b.words }}{% if b.status == "draft" %} &middot; draft{% endif %}</span>
           <h3>{{ b.title }}</h3>
